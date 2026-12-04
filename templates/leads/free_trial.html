@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Book a free trial class · {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="section" style="background:var(--sand) url('/static/img/pattern-light.svg')">
+  <div class="container trial-layout">
+    <div>
+      <span class="eyebrow">Free trial</span>
+      <h1 style="font-size:clamp(40px,5vw,60px)">Register for a free trial class</h1>
+      <p class="muted">Tell us a little about the student and we will match you with a teacher within 24 hours.</p>
+      <ol class="trial-steps">
+        <li><span class="step-num">1</span><div><b>Book a free trial</b><p>Pick a course and a time. No payment needed.</p></div></li>
+        <li><span class="step-num">2</span><div><b>Meet your teacher</b><p>A short assessment so we place you at the right level.</p></div></li>
+        <li><span class="step-num">3</span><div><b>Choose your plan</b><p>Select days per week and class length.</p></div></li>
+      </ol>
+    </div>
+    <form method="post" class="form-card" novalidate>
+      {% csrf_token %}
+      <h3 style="margin-bottom:2px">Student details</h3>
+      <p class="muted" style="font-size:14px">All fields marked * are required</p>
+      {% if form.non_field_errors %}<ul class="messages"><li class="error">{{ form.non_field_errors|join:" " }}</li></ul>{% endif %}
+      <div class="hp">{{ form.website }}</div>
+      <div class="form-grid">
+        {% include "partials/field.html" with field=form.full_name %}
+        {% include "partials/field.html" with field=form.email %}
+        {% include "partials/field.html" with field=form.phone %}
+        {% include "partials/field.html" with field=form.country %}
+        {% include "partials/field.html" with field=form.course %}
+        {% include "partials/field.html" with field=form.student_age %}
+        {% include "partials/field.html" with field=form.preferred_teacher %}
+        {% include "partials/field.html" with field=form.preferred_time %}
+        {% include "partials/field.html" with field=form.message cls="full" %}
+        <div class="full radio-row"><label>School going?</label>{{ form.school_going }}</div>
+        <div class="full"><button type="submit" class="btn btn-primary btn-block">Book my free class</button>
+        <p class="muted center" style="font-size:13px;margin-top:12px">We never share your details. See our <a href="{% url 'core:legal' 'privacy-policy' %}" style="text-decoration:underline">privacy policy</a>.</p></div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

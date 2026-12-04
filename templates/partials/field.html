@@ -1,0 +1,5 @@
+<div class="{{ cls }}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+  {{ field }}
+  {{ field.errors }}
+</div>

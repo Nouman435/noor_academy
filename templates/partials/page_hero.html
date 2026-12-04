@@ -1,0 +1,8 @@
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow centered">{{ eyebrow }}</span>
+    <h1 style="font-size:clamp(40px,5vw,64px)">{{ title }}</h1>
+    {% if lead %}<p>{{ lead }}</p>{% endif %}
+    <div class="breadcrumbs"><a href="{% url 'core:home' %}">Home</a> / <b>{{ crumb|default:title }}</b></div>
+  </div>
+</section>

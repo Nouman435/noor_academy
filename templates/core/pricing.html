@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Pricing · {{ site.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with eyebrow="Pricing" title="Simple, fair pricing" lead="Pay monthly. Change your plan or class days any time." crumb="Pricing" %}
+
+<section class="section">
+  <div class="container center">
+    <div class="toggle" role="tablist">
+      <button class="active" data-plan="30">30 min classes</button>
+      <button data-plan="60">60 min classes</button>
+    </div>
+    <div class="plans grid grid-4" data-plans="30">
+      {% for plan in plans_30 %}{% include "core/_plan.html" %}{% empty %}<p class="muted">Add plans in the admin panel.</p>{% endfor %}
+    </div>
+    <div class="plans grid grid-4" data-plans="60" hidden>
+      {% for plan in plans_60 %}{% include "core/_plan.html" %}{% empty %}<p class="muted">Add 60 minute plans in the admin panel.</p>{% endfor %}
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:28px">Family discount for 2+ students.</p>
+  </div>
+</section>
+
+{% if faqs %}
+<section class="section section-sand">
+  <div class="container faq-wrap">
+    <div>
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions parents ask</h2>
+      <p class="muted">Can't find your answer? Message us on WhatsApp, we reply around the clock.</p>
+      <a href="https://wa.me/{{ site.whatsapp_number }}" class="btn btn-primary" target="_blank" rel="noopener">Chat with us</a>
+    </div>
+    <div>
+      {% for f in faqs %}<details class="faq" {% if forloop.first %}open{% endif %}><summary>{{ f.question }}</summary><p>{{ f.answer|linebreaksbr }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% include "partials/cta_banner.html" %}
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('[data-plan]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('[data-plan]').forEach(function (x) { x.classList.toggle('active', x === b); });
+    document.querySelectorAll('[data-plans]').forEach(function (g) { g.hidden = g.dataset.plans !== b.dataset.plan; });
+  });
+});
+</script>
+{% endblock %}

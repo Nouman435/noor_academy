@@ -1,0 +1,26 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Overview · Noor Academy{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div><p class="eyebrow">Content manager</p><h1>Website overview</h1><p class="muted">Update your website content without editing code.</p></div>
+    <a class="button button-outline" href="{% url 'blog:list' %}" target="_blank" rel="noopener">Open blog ↗</a>
+  </div>
+  <div class="stat-grid">
+    <a class="stat-card" href="{% url 'dashboard:section' 'posts' %}"><strong>{{ totals.published_posts }}</strong><span>Published blog posts</span></a>
+    <a class="stat-card" href="{% url 'dashboard:section' 'posts' %}"><strong>{{ totals.draft_posts }}</strong><span>Draft blog posts</span></a>
+    <a class="stat-card" href="{% url 'dashboard:section' 'courses' %}"><strong>{{ totals.courses }}</strong><span>Active courses</span></a>
+    <a class="stat-card" href="{% url 'dashboard:section' 'trial-requests' %}?f_status=new"><strong>{{ totals.new_trials }}</strong><span>New trial requests</span></a>
+    <a class="stat-card" href="{% url 'dashboard:section' 'contact-messages' %}?f_status=new"><strong>{{ totals.new_messages }}</strong><span>New contact messages</span></a>
+  </div>
+  <section class="panel">
+    <div class="panel-heading"><div><h2>Manage your website</h2><p class="muted">Choose an area to create or edit content.</p></div></div>
+    <div class="section-grid">
+      {% for item in sections %}
+        <a class="section-card" href="{% url 'dashboard:section' item.key %}">
+          <span><strong>{{ item.label }}</strong><small>{{ item.count }} item{{ item.count|pluralize }}</small></span>
+          <b aria-hidden="true">→</b>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

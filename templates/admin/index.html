@@ -1,0 +1,19 @@
+{% extends "admin/index.html" %}
+{% load noor_admin %}
+{% block content %}
+{% admin_stats as s %}
+<div class="noor-quick">
+  <a href="{% url 'admin:blog_post_add' %}">+ Write a new blog post</a>
+  <a class="alt" href="{% url 'admin:leads_trialrequest_changelist' %}?status__exact=new">New trial requests ({{ s.new_trials }})</a>
+  <a href="{% url 'admin:core_sitesettings_changelist' %}">Site &amp; AdSense settings</a>
+</div>
+<div class="noor-stats">
+  <a href="{% url 'admin:blog_post_changelist' %}?status__exact=published"><b>{{ s.live_posts }}</b><span>Published posts</span></a>
+  <a href="{% url 'admin:blog_post_changelist' %}?status__exact=draft"><b>{{ s.drafts }}</b><span>Drafts</span></a>
+  <a href="{% url 'admin:blog_post_changelist' %}?o=-6"><b>{{ s.views }}</b><span>Total post views</span></a>
+  <a href="{% url 'admin:leads_trialrequest_changelist' %}"><b>{{ s.trials_30 }}</b><span>Trial requests, last 30 days</span></a>
+  <a href="{% url 'admin:leads_contactmessage_changelist' %}"><b>{{ s.new_messages }}</b><span>Unread messages</span></a>
+  <a href="{% url 'admin:leads_subscriber_changelist' %}"><b>{{ s.subscribers }}</b><span>Subscribers</span></a>
+</div>
+{{ block.super }}
+{% endblock %}

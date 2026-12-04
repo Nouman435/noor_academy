@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load noor %}
+{% block title %}{{ post.seo_title }} · {{ site.site_name }}{% endblock %}
+{% block meta_description %}{{ post.seo_description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ post.seo_title }}{% endblock %}
+{% block og_description %}{{ post.seo_description }}{% endblock %}
+{% block og_image %}{% if post.cover_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.cover_image.url }}">{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block head_extra %}
+{% if not post.is_live %}<meta name="robots" content="noindex">{% endif %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"{{ post.title|escapejs }}","description":"{{ post.seo_description|escapejs }}","datePublished":"{{ post.published_at|date:'c' }}","dateModified":"{{ post.updated_at|date:'c' }}","author":{"@type":"Organization","name":"{{ post.author_name|escapejs }}"},"publisher":{"@type":"Organization","name":"{{ site.site_name|escapejs }}"},"mainEntityOfPage":"{{ request.scheme }}://{{ request.get_host }}{{ request.path }}"{% if post.cover_image %},"image":"{{ request.scheme }}://{{ request.get_host }}{{ post.cover_image.url }}"{% endif %}}
+</script>
+{% endblock %}
+
+{% block content %}
+{% if not post.is_live %}<div style="background:var(--gold);color:#fff;text-align:center;padding:8px;font-size:14px;font-weight:600">Preview: this post is {% if post.status == 'draft' %}a draft{% else %}scheduled for {{ post.published_at|date:"M j, Y H:i" }}{% endif %}. Only staff can see it.</div>{% endif %}
+<div class="container">
+  <header class="article-head">
+    <div class="breadcrumbs"><a href="{% url 'blog:list' %}">Blog</a>{% if post.category %} / <a href="{{ post.category.get_absolute_url }}"><b>{{ post.category.name }}</b></a>{% endif %}</div>
+    <h1>{{ post.title }}</h1>
+    {% if post.subtitle %}<p class="sub">{{ post.subtitle }}</p>{% endif %}
+    <div class="byline"><span class="avatar">{{ post.author_name|first }}</span><div><b>{{ post.author_name }}</b><small>{{ post.published_at|date:"M Y" }} · {{ post.read_time }} min read</small></div></div>
+  </header>
+  <div class="article-cover-wrap">{% include "partials/post_tile.html" with size="lg" %}</div>
+
+  <div class="article-layout">
+    <aside class="toc">
+      {% with items=post.content|toc %}{% if items %}
+      <h4>CONTENTS</h4>
+      {% for anchor, title in items %}<a href="#{{ anchor }}">{{ title }}</a>{% endfor %}
+      {% endif %}{% endwith %}
+      <div class="share">
+        {% with url=request.build_absolute_uri %}
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ url|urlencode }}" target="_blank" rel="noopener" aria-label="Share on Facebook">f</a>
+        <a href="https://twitter.com/intent/tweet?url={{ url|urlencode }}&text={{ post.title|urlencode }}" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ url|urlencode }}" target="_blank" rel="noopener" aria-label="Share on LinkedIn">in</a>
+        <a href="https://wa.me/?text={{ post.title|urlencode }}%20{{ url|urlencode }}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">wa</a>
+        {% endwith %}
+      </div>
+    </aside>
+
+    <article class="prose">
+      {% content_with_ad post.content post.show_ads %}
+      <div class="inline-cta">
+        <div><h3>{{ post.cta_title|default:"Want a teacher to guide you?" }}</h3><p>{{ post.cta_text|default:"Our classes are one-on-one, for kids and adults. The first class is free." }}</p></div>
+        <a href="{% url 'leads:free_trial' %}" class="btn btn-gold">Book free trial</a>
+      </div>
+    </article>
+
+    <aside>
+      {% if related %}
+      <div class="related-box">
+        <h4>Related articles</h4>
+        {% for r in related %}<a href="{{ r.get_absolute_url }}">{% if r.category %}<span class="chip">{{ r.category.name }}</span>{% endif %}<b>{{ r.title }}</b></a>{% endfor %}
+      </div>
+      {% endif %}
+      {% if post.show_ads %}<div style="position:sticky;top:480px">{% ad_unit "ad_slot_sidebar" %}</div>{% endif %}
+    </aside>
+  </div>
+</div>
+{% include "blog/_newsletter.html" %}
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+  links.forEach(function(l){var t=document.getElementById(l.getAttribute('href').slice(1));if(t)obs.observe(t);});
+})();
+</script>
+{% endblock %}

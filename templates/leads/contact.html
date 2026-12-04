@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Contact us · {{ site.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with eyebrow="Contact" title="We are here to help" lead="Questions about courses, timings or fees? Write to us, we are available 24/7." crumb="Contact" %}
+<section class="section">
+  <div class="container">
+    <div class="trial-layout">
+      <div class="contact-cards">
+        <a class="contact-card" href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener"><span class="icon-circle">{% include "partials/icon.html" with name="chat" %}</span><div><small>Call or WhatsApp</small><b>{{ site.phone }}</b></div></a>
+        <a class="contact-card" href="mailto:{{ site.email }}"><span class="icon-circle">{% include "partials/icon.html" with name="mail" %}</span><div><small>Email us</small><b>{{ site.email }}</b></div></a>
+        <div class="contact-card"><span class="icon-circle">{% include "partials/icon.html" with name="pin" %}</span><div><small>Visit us</small><b>{{ site.address }}</b></div></div>
+        <div class="contact-card"><span class="icon-circle">{% include "partials/icon.html" with name="clock" %}</span><div><small>Opening hours</small><b>24/7 support and classes</b></div></div>
+      </div>
+      <form method="post" class="form-card" novalidate>
+        {% csrf_token %}
+        <h3>Send us a message</h3>
+        {% include "partials/messages.html" %}
+        <div class="hp">{{ form.website }}</div>
+        <div class="form-grid">
+          {% include "partials/field.html" with field=form.name %}
+          {% include "partials/field.html" with field=form.email %}
+          {% include "partials/field.html" with field=form.subject cls="full" %}
+          {% include "partials/field.html" with field=form.message cls="full" %}
+          <div class="full"><button class="btn btn-primary" type="submit">Send message</button></div>
+        </div>
+      </form>
+    </div>
+    <div class="map">
+      {% if site.google_maps_embed_url %}<iframe src="{{ site.google_maps_embed_url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Office location"></iframe>
+      {% else %}<div class="center"><b style="color:var(--emerald)">Islamabad office</b><br>{{ site.address }}<br><small>Add a Google Maps embed link in Site settings.</small></div>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

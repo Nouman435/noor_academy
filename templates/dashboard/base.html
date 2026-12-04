@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Noor Academy · Content manager{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="manager">
+  <aside class="manager-sidebar">
+    <a class="manager-brand" href="{% url 'dashboard:home' %}">
+      <img src="{% static 'img/star.svg' %}" alt="">
+      <span>Noor Academy<small>Content manager</small></span>
+    </a>
+    <nav aria-label="Content sections">
+      <a class="sidebar-home {% if not active_section %}active{% endif %}" href="{% url 'dashboard:home' %}">Overview</a>
+      <p class="sidebar-label">Manage content</p>
+      {% for item in sections %}
+        <a class="{% if active_section == item.key %}active{% endif %}" href="{% url 'dashboard:section' item.key %}">
+          <span>{{ item.label }}</span><small>{{ item.count }}</small>
+        </a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="/" target="_blank" rel="noopener">View website ↗</a>
+      <a href="/admin/">Django admin fallback ↗</a>
+    </div>
+  </aside>
+  <div class="manager-main">
+    <header class="manager-topbar">
+      <span>Signed in as <strong>{{ request.user.get_username }}</strong></span>
+      <form method="post" action="{% url 'dashboard:logout' %}">
+        {% csrf_token %}
+        <button class="text-button" type="submit">Log out</button>
+      </form>
+    </header>
+    {% if messages %}
+      <div class="manager-messages" role="status">
+        {% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    <main class="manager-content">{% block content %}{% endblock %}</main>
+  </div>
+</body>
+</html>

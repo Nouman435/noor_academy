@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load noor %}
+{% block title %}Our Quran Courses · {{ site.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with eyebrow="Courses" title="Our Quran Courses" lead="Structured programmes, from the first Arabic letter to Tafseer." crumb="Courses" %}
+<section class="section" style="padding-top:56px">
+  <div class="container">
+    <div class="filters" style="margin-bottom:30px">
+      <button class="filter-pill active" data-filter="all">All courses</button>
+      <button class="filter-pill" data-filter="kids">Kids</button>
+      <button class="filter-pill" data-filter="adults">Adults</button>
+      <button class="filter-pill" data-filter="beginners">Beginners</button>
+      <button class="filter-pill" data-filter="advanced">Advanced</button>
+    </div>
+    <div class="course-list">
+      {% for c in courses %}
+      <article class="card course-row" data-tags="{{ c.filter_tags }}">
+        {% pattern_tile c.arabic_word c.card_color "" "md" %}
+        <div>
+          <span class="chip">{{ c.badge }}</span>
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.short_description }}</p>
+          <div class="facts"><span>{{ c.class_length }}</span><span>{{ c.days }}</span><span>1:1 teacher</span></div>
+        </div>
+        <div class="actions">
+          <a href="{% url 'leads:free_trial' %}?course={{ c.slug }}" class="btn btn-primary btn-sm">Enroll now</a>
+          <a href="{{ c.get_absolute_url }}" class="btn btn-outline btn-sm">Course details</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% include "partials/cta_banner.html" %}
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('[data-filter]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var f=b.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(function(x){x.classList.toggle('active',x===b);});
+    document.querySelectorAll('.course-row').forEach(function(r){r.classList.toggle('hide',f!=='all'&&r.dataset.tags.split(' ').indexOf(f)<0);});
+  });
+});
+</script>
+{% endblock %}

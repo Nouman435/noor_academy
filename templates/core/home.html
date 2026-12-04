@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load noor %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="hero-copy">
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>Learn the Quran online, <em>anytime, anywhere</em></h1>
+      <p class="hero-lead">One-on-one Quran, Tajweed and Hifz classes for kids and adults with certified male and female teachers from Egypt, Jordan and Pakistan.</p>
+      <div class="hero-cta">
+        <a href="{% url 'leads:free_trial' %}" class="btn btn-primary arrow">Book a Free Trial</a>
+        <a href="#how-it-works" class="btn btn-outline">How classes work</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>{{ course_total }}+</b><span>Quran courses</span></div>
+        <div class="stat"><b>24/7</b><span>Class timings</span></div>
+        <div class="stat"><b>1:1</b><span>Private lessons</span></div>
+        <div class="stat"><b>3</b><span>Countries we operate in</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="mihrab">
+        <svg class="art" viewBox="0 0 300 300" aria-hidden="true">
+          <g stroke="#D9B26A" stroke-width="2" fill="none">
+            <path d="M150 10v28"/>
+            <path d="M128 44h44l-6 10h-32z" fill="#B8893B"/>
+            <path d="M132 54h36l6 64h-48z" fill="#F1E8D6" fill-opacity=".9"/>
+            <path d="M138 62h24M140 78h20M140 94h20M138 110h24" stroke="#B8893B"/>
+            <ellipse cx="150" cy="86" rx="9" ry="16" fill="#F3D48D" stroke="none"/>
+            <path d="M122 118h56l-8 10h-40z" fill="#B8893B"/>
+          </g>
+          <g>
+            <path d="M70 252l80-40 80 40" stroke="#8A5E2A" stroke-width="8" fill="none"/>
+            <path d="M80 268l140-60M220 268L80 208" stroke="#6E4A20" stroke-width="7"/>
+            <path d="M44 200c40-14 76-12 106 6 30-18 66-20 106-6v-46c-40-14-76-12-106 6-30-18-66-20-106-6z" fill="#FBF7EF"/>
+            <path d="M150 160v46" stroke="#E6DAC2" stroke-width="2"/>
+            <path d="M64 170c24-6 46-5 70 4M64 182c24-6 46-5 70 4M166 174c24-9 46-10 70-4M166 186c24-9 46-10 70-4" stroke="#B8893B" stroke-width="2" opacity=".6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="float-card tr"><div><b>Male &amp; female tutors</b><small>Sister to sister classes</small></div></div>
+      <div class="float-card bl"><span class="dot">{% include "partials/icon.html" with name="clock" %}</span><div><b>Free trial class</b><small>No payment needed</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="feature"><span class="icon-circle">{% include "partials/icon.html" with name="globe" %}</span><h3>Worldwide Recognition</h3><p>Students across the USA, UK, Canada and Australia learn with us every week.</p></div>
+    <div class="feature"><span class="icon-circle">{% include "partials/icon.html" with name="clock" %}</span><h3>24/7 Service</h3><p>Classes run around the clock, so any time zone can find a slot that fits.</p></div>
+    <div class="feature"><span class="icon-circle">{% include "partials/icon.html" with name="users" %}</span><h3>One-on-One Classes</h3><p>Private lessons, brother to brother and sister to sister.</p></div>
+    <div class="feature"><span class="icon-circle">{% include "partials/icon.html" with name="translate" %}</span><h3>Multilingual Tutors</h3><p>Arab and non-Arab teachers from Egypt, Jordan and Pakistan.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="mihrab sand no-ring" style="border-width:2px">
+      <svg viewBox="0 0 300 240" style="width:78%" aria-hidden="true">
+        <rect x="40" y="20" width="220" height="150" rx="12" fill="#1E2A26"/>
+        <rect x="50" y="30" width="200" height="130" rx="6" fill="#F1E8D6"/>
+        <rect x="58" y="38" width="34" height="16" rx="4" fill="#B8893B"/><text x="75" y="50" font-size="9" fill="#fff" text-anchor="middle" font-family="Manrope" font-weight="700">LIVE</text>
+        <rect x="196" y="40" width="46" height="36" rx="4" fill="#fff" stroke="#E6DAC2"/><circle cx="219" cy="54" r="7" fill="#C99A72"/><path d="M206 76c2-10 8-14 13-14s11 4 13 14z" fill="#1E2A26"/>
+        <path d="M120 160v-38c0-18 14-34 30-34s30 16 30 34v38z" fill="#14634F"/><ellipse cx="150" cy="112" rx="15" ry="17" fill="#C99A72"/>
+        <rect x="128" y="138" width="44" height="20" rx="2" fill="#FBF7EF"/>
+        <path d="M20 170h260l-14 22H34z" fill="#1E2A26"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">About the academy</span>
+      <h2>A safe, personal way to build your bond with the Quran</h2>
+      <p class="muted">We operate in the USA · UAE · Pakistan and teach students in the USA, UK, Canada, Australia and more. Every class is private, so your teacher works at your pace, corrects every letter, and keeps parents updated.</p>
+      <ul class="checklist">
+        <li>Tajweed from the first lesson</li><li>Monthly progress reports</li>
+        <li>Flexible class timings</li><li>Card, bank or PayPal payments</li>
+      </ul>
+      <a href="{% url 'core:about' %}" class="btn btn-primary">Read our story</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container">
+    <div class="section-head centered">
+      <span class="eyebrow centered">Our courses</span>
+      <h2>Start where you are, grow at your pace</h2>
+    </div>
+    <div class="grid grid-3">
+      {% for c in courses %}
+      <article class="card course-card">
+        <div class="tile {{ c.card_color }} sm"><span class="word arabic">{{ c.arabic_letter|default:c.arabic_word }}</span></div>
+        <div class="body">
+          <span class="icon-circle">{% cycle 'book' 'book' 'mic' 'heart' 'translate' 'search' as ic silent %}{% include "partials/icon.html" with name=ic %}</span>
+          <span class="chip">{{ c.badge }}</span>
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.short_description }}</p>
+          <a href="{{ c.get_absolute_url }}" class="link-arrow">Course details</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="center" style="margin-top:40px"><a href="{% url 'courses:list' %}" class="btn btn-outline">See all {{ course_total }} courses</a></div>
+  </div>
+</section>
+
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-head centered">
+      <span class="eyebrow centered">How it works</span>
+      <h2>Four steps to your first lesson</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Book a free trial</h3><p>Pick a course and a time. No payment needed.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Meet your teacher</h3><p>A short assessment so we place you at the right level.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Choose your plan</h3><p>Select days per week and class length.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Learn and track</h3><p>Monthly progress reports for students and parents.</p></div>
+    </div>
+  </div>
+</section>
+
+{% if teachers %}
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Our teachers</span><h2>Certified, patient, carefully chosen</h2></div>
+      <a href="{% url 'core:about' %}#teachers" class="btn btn-outline btn-sm">Meet all teachers</a>
+    </div>
+    <div class="grid grid-4">
+      {% for teacher in teachers %}
+      <div class="teacher">
+        <div class="mihrab">{% include "partials/teacher_art.html" %}</div>
+        <h3>{{ teacher.name }}</h3>
+        <small>{{ teacher.title }}{% if teacher.country %} · {{ teacher.country }}{% endif %}</small>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="container split" style="align-items:start">
+    <div>
+      <span class="eyebrow">Student voices</span>
+      <h2>What families tell us</h2>
+      <p class="muted">Real reviews from students and parents who learn with our teachers every week.</p>
+    </div>
+    <div class="grid">
+      {% for t in testimonials %}
+      <div class="testimonial">
+        <span class="q">“</span>
+        <div class="stars">{{ t.rating|stars }}</div>
+        <blockquote>{{ t.quote }}</blockquote>
+        <div class="person"><span class="avatar">{{ t.name|first }}</span><div><b>{{ t.name }}</b><small>{{ t.course }}{% if t.country %} · {{ t.country }}{% endif %}</small></div></div>
+      </div>
+      {% empty %}
+      <div class="testimonial"><span class="q">“</span><blockquote>Add reviews from the admin panel under Testimonials.</blockquote></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if posts %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">From the blog</span><h2>Guides for students and parents</h2></div>
+      <a href="{% url 'blog:list' %}" class="btn btn-outline btn-sm">All articles</a>
+    </div>
+    <div class="grid grid-3">
+      {% for post in posts %}{% include "partials/post_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "partials/cta_banner.html" %}
+{% endblock %}

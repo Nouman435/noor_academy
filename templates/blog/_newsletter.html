@@ -1,0 +1,18 @@
+<section class="newsletter" id="subscribe">
+  <div class="container">
+    <div>
+      <h2>Get new articles by email</h2>
+      <p>One short Quran learning tip each month. No spam.</p>
+    </div>
+    <div>
+      {% include "partials/messages.html" %}
+      <form method="post" action="{% url 'leads:subscribe' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="email" name="email" placeholder="Your email address" required aria-label="Email address">
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>

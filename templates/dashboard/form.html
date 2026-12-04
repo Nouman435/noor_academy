@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{% if is_create %}Add {{ spec.singular }}{% else %}Edit {{ spec.singular }}{% endif %} · Noor Academy{% endblock %}
+{% block head_extra %}{{ form.media }}{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div><p class="eyebrow">{{ spec.label }}</p><h1>{% if is_create %}Add {{ spec.singular }}{% else %}Edit {{ instance }}{% endif %}</h1><p class="muted">Changes are saved to the live website content.</p></div>
+    <a class="button button-outline" href="{% url 'dashboard:section' section %}">← Back to {{ spec.label|lower }}</a>
+  </div>
+  <section class="panel form-panel">
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {% if can_change_password %}<p><a class="link-action" href="{% url 'dashboard:user-password' instance.pk %}">Set this user's password</a></p>{% endif %}
+      {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="model-form">{{ form.as_p }}</div>
+      <div class="form-actions">
+        <button class="button button-primary" type="submit">Save {{ spec.singular }}</button>
+        <a class="button button-outline" href="{% url 'dashboard:section' section %}">Cancel</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

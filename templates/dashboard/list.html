@@ -1,0 +1,83 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ spec.label }} · Noor Academy{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div><p class="eyebrow">Manage content</p><h1>{{ spec.label }}</h1><p class="muted">Create, edit, and publish your {{ spec.label|lower }}.</p></div>
+    <div class="heading-actions">
+      {% if spec.export_csv %}<a class="button button-outline" href="{% url 'dashboard:export' section %}?q={{ query|urlencode }}{% for filter in active_filters %}{% for choice in filter.choices %}{% if choice.selected %}&amp;f_{{ filter.name }}={{ choice.value|urlencode }}{% endif %}{% endfor %}{% endfor %}">Export CSV</a>{% endif %}
+      {% if not spec.singleton %}<a class="button button-primary" href="{% url 'dashboard:add' section %}">+ Add {{ spec.singular }}</a>{% endif %}
+    </div>
+  </div>
+  <section class="panel">
+    {% if spec.search_fields or active_filters %}
+      <form class="search-form" method="get">
+        <label class="sr-only" for="content-search">Search {{ spec.label|lower }}</label>
+        <input id="content-search" type="search" name="q" value="{{ query }}" placeholder="Search {{ spec.label|lower }}...">
+        {% for filter in active_filters %}
+          <label class="sr-only" for="filter-{{ filter.name }}">{{ filter.label }}</label>
+          <select id="filter-{{ filter.name }}" name="f_{{ filter.name }}">
+            <option value="">All {{ filter.label|lower }}</option>
+            {% for choice in filter.choices %}
+              <option value="{{ choice.value }}"{% if choice.selected %} selected{% endif %}>{{ choice.label }}</option>
+            {% endfor %}
+          </select>
+        {% endfor %}
+        <button class="button button-outline" type="submit">Search</button>
+        {% if query %}<a class="clear-search" href="{% url 'dashboard:section' section %}">Clear</a>{% endif %}
+      </form>
+    {% endif %}
+    <form method="post" class="records-form">
+      {% csrf_token %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr>{% if spec.bulk_status or spec.bulk_actions %}<th><span class="sr-only">Select</span></th>{% endif %}{% for column in columns %}<th>{{ column }}</th>{% endfor %}<th class="actions-heading">Actions</th></tr></thead>
+          <tbody>
+            {% for obj, cells in rows %}
+              <tr>
+                {% if spec.bulk_status or spec.bulk_actions %}<td><input type="checkbox" name="selected" value="{{ obj.pk }}" aria-label="Select {{ obj }}"></td>{% endif %}
+                {% for cell in cells %}
+                  <td>
+                    {% if cell.image_url %}<img class="table-thumb" src="{{ cell.image_url }}" alt="">
+                    {% else %}{{ cell.value }}{% endif %}
+                  </td>
+                {% endfor %}
+                <td class="row-actions">
+                  <a href="{% url 'dashboard:edit' section obj.pk %}">Edit</a>
+                  {% if spec.can_delete != False %}<a class="danger-link" href="{% url 'dashboard:delete' section obj.pk %}">Delete</a>{% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td class="empty-state" colspan="10">No items yet. Add your first {{ spec.singular }}.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if spec.bulk_status %}
+        <div class="bulk-actions">
+          <label for="bulk-status">Update selected:</label>
+          <select id="bulk-status" name="bulk_status" required>
+            <option value="">Choose a status...</option>
+            {% for value, label in status_options %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+          </select>
+          <button class="button button-outline" type="submit">Apply</button>
+        </div>
+      {% elif spec.bulk_actions %}
+        <div class="bulk-actions">
+          <label for="bulk-action">Action for selected:</label>
+          <select id="bulk-action" name="bulk_action" required>
+            <option value="">Choose an action...</option>
+            {% for value, label in bulk_actions %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+          </select>
+          <button class="button button-outline" type="submit">Apply</button>
+        </div>
+      {% endif %}
+    </form>
+    {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="pagination" aria-label="Pagination">
+        {% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}{% for filter in active_filters %}{% for choice in filter.choices %}{% if choice.selected %}&amp;f_{{ filter.name }}={{ choice.value|urlencode }}{% endif %}{% endfor %}{% endfor %}&amp;page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a href="?q={{ query|urlencode }}{% for filter in active_filters %}{% for choice in filter.choices %}{% if choice.selected %}&amp;f_{{ filter.name }}={{ choice.value|urlencode }}{% endif %}{% endfor %}{% endfor %}&amp;page={{ page_obj.next_page_number }}">Next →</a>{% endif %}
+      </nav>
+    {% endif %}
+  </section>
+{% endblock %}

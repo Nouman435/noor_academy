@@ -1,0 +1,12 @@
+<div class="plan{% if plan.is_popular %} popular{% endif %}">
+  {% if plan.is_popular %}<span class="badge">MOST POPULAR</span>{% endif %}
+  <h3>{{ plan.name }}</h3>
+  <span class="chip">{{ plan.days_per_week }} day{{ plan.days_per_week|pluralize }} / week</span>
+  <div class="price">{{ plan.currency_symbol }}{{ plan.price_display }}<small>/mo</small></div>
+  <ul>
+    <li>{{ plan.classes_per_month }} classes a month</li>
+    <li>{{ plan.class_length }}-minute classes</li>
+    {% for f in plan.feature_list %}<li>{{ f }}</li>{% endfor %}
+  </ul>
+  <a href="{% url 'leads:free_trial' %}" class="btn {% if plan.is_popular %}btn-gold{% else %}btn-outline{% endif %} btn-block">Choose {{ plan.name }}</a>
+</div>

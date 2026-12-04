@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load noor %}
+{% block title %}{{ page.title }} · {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow centered">Legal</span>
+    <h1 style="font-size:clamp(40px,5vw,64px)">{{ page.title }}</h1>
+    <p>Last updated: {{ page.updated|date:"F j, Y" }}</p>
+    <div class="breadcrumbs"><a href="{% url 'core:home' %}">Home</a> / <b>Legal</b></div>
+  </div>
+</section>
+<div class="container legal-layout">
+  <aside>
+    <div class="legal-nav">
+      <h4>On this page</h4>
+      {% for anchor, title in page.body|toc %}<a href="#{{ anchor }}">{{ title }}</a>{% endfor %}
+      <div class="legal-tabs">{% for lp in legal_pages %}<a class="chip {% if lp.pk == page.pk %}chip-dark{% endif %}" href="{{ lp.get_absolute_url }}">{{ lp.title }}</a>{% endfor %}</div>
+    </div>
+  </aside>
+  <article class="prose">
+    {% if page.intro %}<p>{{ page.intro }}</p>{% endif %}
+    {{ page.body|with_heading_ids }}
+    <div class="inline-cta"><div><h3>Questions about this policy?</h3><p>Email {{ site.email }} or call {{ site.phone }}.</p></div><a href="{% url 'leads:contact' %}" class="btn btn-gold">Contact us</a></div>
+  </article>
+</div>
+{% endblock %}

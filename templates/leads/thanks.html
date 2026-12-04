@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Thank you · {{ site.site_name }}{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="page-hero" style="padding:110px 0">
+  <div class="container">
+    <div class="arabic" style="font-size:64px;color:var(--gold)">جزاك الله خيرا</div>
+    <h1 style="font-size:clamp(40px,5vw,60px)">Your free class request is in</h1>
+    <p>We will contact you on WhatsApp or email within 24 hours to fix a time with your teacher.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a href="https://wa.me/{{ site.whatsapp_number }}" class="btn btn-primary" target="_blank" rel="noopener">Message us on WhatsApp</a>
+      <a href="{% url 'blog:list' %}" class="btn btn-outline">Read our blog</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

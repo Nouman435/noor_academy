@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}About us · {{ site.site_name }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with eyebrow="About us" title="About the Academy" lead="Making Quran and Tajweed learning accessible worldwide, one private class at a time." crumb="About Us" %}
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Our story</span>
+      <h2>From Islamabad to homes around the world</h2>
+      <p class="muted">Our company operates in the USA, UAE and Pakistan and offers classes worldwide, in the UK, USA, Canada, Australia and beyond. Our mission is simple: make Quran and Tajweed learning easy to reach for every family.</p>
+      <p class="muted">We hire expert Arab and non-Arab, male and female Quran teachers from Egypt, Jordan and Pakistan, and pair each student with the right teacher for their level and goals.</p>
+      <a href="{% url 'leads:free_trial' %}" class="btn btn-primary arrow">Book a Free Trial</a>
+    </div>
+    <div class="mihrab" style="aspect-ratio:4/5;max-width:420px;justify-self:center;width:100%;display:grid;place-items:center">
+      <span class="arabic" style="font-size:120px;color:#fff">اقْرَأْ</span>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="feature"><h3 style="font-size:44px;margin:0">{{ course_total }}+</h3><p>Quran courses</p></div>
+    <div class="feature"><h3 style="font-size:44px;margin:0">3</h3><p>Countries we operate in</p></div>
+    <div class="feature"><h3 style="font-size:44px;margin:0">24/7</h3><p>Support and classes</p></div>
+    <div class="feature"><h3 style="font-size:44px;margin:0">1:1</h3><p>Every single lesson</p></div>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container">
+    <div class="section-head centered"><span class="eyebrow centered">What guides us</span><h2>Our values</h2></div>
+    <div class="grid grid-4">
+      <div class="value-card"><span class="icon-circle">{% include "partials/icon.html" with name="heart" %}</span><h3>Ihsan in teaching</h3><p>Each lesson is prepared and delivered with care.</p></div>
+      <div class="value-card"><span class="icon-circle">{% include "partials/icon.html" with name="shield" %}</span><h3>Safety first</h3><p>A safe online space for children and sisters.</p></div>
+      <div class="value-card"><span class="icon-circle">{% include "partials/icon.html" with name="book" %}</span><h3>Understanding</h3><p>We move from reading to meaning.</p></div>
+      <div class="value-card"><span class="icon-circle">{% include "partials/icon.html" with name="clock" %}</span><h3>Flexibility</h3><p>Classes around school, work and time zones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      <div class="value-card"><span class="icon-circle">{% include "partials/icon.html" with name="translate" %}</span><h3>Multilingual Tutors</h3><p>Arab and non-Arab teachers from Egypt, Jordan and Pakistan.</p></div>
+      <div class="value-card"><span class="icon-circle">{% include "partials/icon.html" with name="card" %}</span><h3>Easy Online Payments</h3><p>Pay invoices by card, local bank transfer or PayPal.</p></div>
+      <div class="value-card"><span class="icon-circle">{% include "partials/icon.html" with name="shield" %}</span><h3>Safe Learning</h3><p>A safe online environment for children, with parents kept in the loop.</p></div>
+    </div>
+  </div>
+</section>
+
+{% if teachers %}
+<section class="section" id="teachers" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">Our teachers</span><h2>Certified, patient, carefully chosen</h2></div></div>
+    <div class="grid grid-4">
+      {% for teacher in teachers %}
+      <div class="teacher"><div class="mihrab">{% include "partials/teacher_art.html" %}</div><h3>{{ teacher.name }}</h3><small>{{ teacher.title }}{% if teacher.country %} · {{ teacher.country }}{% endif %}</small></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% include "partials/cta_banner.html" %}
+{% endblock %}
