@@ -47,16 +47,16 @@ Drafts can be previewed with the "View" link while logged in.
 3. After approval, create three display ad units in AdSense and paste their slot IDs into **Site settings > Google AdSense**
 4. Check `https://yourdomain.com/ads.txt` shows your publisher line
 
-## Deploying a free preview on Render
+## Deploying on Vercel
 
-The repository includes a Render Blueprint that creates a free Django web service and PostgreSQL database.
+Vercel runs this Django project as a Python function. The repository includes a Vercel build command that applies migrations, seeds the initial demo content, and creates the first admin user. Static files are collected and served by Vercel.
 
-1. Push the contents of this project folder to the root of a GitHub repository. Keep `render.yaml` at the repository root.
-2. In Render, choose **New > Blueprint**, connect the repository, and apply the `render.yaml` Blueprint.
-3. When prompted, set `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`, and `DJANGO_SUPERUSER_EMAIL` in Render. Use a strong password; never commit these values. The startup command creates the admin account once, so it works without Render Shell access on the free plan.
-4. When the service is live, open its `onrender.com` URL. The admin is available at `/admin/`.
+1. Import the GitHub repository into Vercel. The Django project root (the folder containing `manage.py` and `vercel.json`) must be the Vercel project's root directory.
+2. Add a Neon PostgreSQL database using the Vercel Marketplace integration and make its `DATABASE_URL` available to the build and runtime.
+3. Add these environment variables in the Vercel project settings before the first deployment: `DJANGO_SECRET_KEY` (a long random secret), `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS=.vercel.app`, `DJANGO_CSRF_TRUSTED_ORIGINS=https://*.vercel.app`, `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`, and `DJANGO_SUPERUSER_EMAIL`. Use a strong admin password. Never commit secrets or send them in chat.
+4. Deploy the project. Open the Vercel URL; the admin is available at `/admin/`.
 
-This free setup is for preview use: free web services sleep when idle and have limited resources, free PostgreSQL expires after 30 days, and uploaded files are lost when the service restarts, sleeps, or deploys. Do not use it for important production content without upgrading storage and adding persistent media storage.
+The database is persistent, but Vercel's function filesystem is temporary. Admin-uploaded images and files will not persist; use external object storage before relying on uploads in production.
 
 ## Deploying (Ubuntu VPS example)
 
