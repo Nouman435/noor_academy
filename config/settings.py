@@ -101,7 +101,11 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # SQLite by default. Set DATABASE_URL-style vars below for PostgreSQL/MySQL.
 DB_ENGINE = os.environ.get("DB_ENGINE", "sqlite")
-if os.environ.get("DATABASE_URL"):
+database_url = os.environ.get("DATABASE_URL") or os.environ.get(
+    "DATABASE_POSTGRES_URL"
+)
+if database_url:
+    os.environ.setdefault("DATABASE_URL", database_url)
     DATABASES = {
         "default": dj_database_url.config(
             conn_max_age=600,

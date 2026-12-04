@@ -5,7 +5,6 @@ import sys
 
 def main():
     required_variables = (
-        "DATABASE_URL",
         "DJANGO_SECRET_KEY",
         "DJANGO_DEBUG",
         "DJANGO_ALLOWED_HOSTS",
@@ -16,6 +15,10 @@ def main():
     missing_variables = [
         name for name in required_variables if not os.environ.get(name)
     ]
+    if not os.environ.get("DATABASE_URL") and not os.environ.get(
+        "DATABASE_POSTGRES_URL"
+    ):
+        missing_variables.insert(0, "DATABASE_URL or DATABASE_POSTGRES_URL")
     if missing_variables:
         raise RuntimeError(
             "Set these Vercel environment variables before deploying: "
